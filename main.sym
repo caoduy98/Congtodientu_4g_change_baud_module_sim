@@ -1,0 +1,322 @@
+W0      @SCRATCH
+W0L     _RETURN_
+W0      @ITOF.P1
+W0 -W1  @READ_ROM_MEMORY.P2
+W0 -W3  @DIV6464B.P3
+W0 -W3  @MULFF64.P4
+W0 -W3  @DIVFF64.P5
+W0 -W1  @DIV3232B.P6
+W0 -W3  @F64TOSI64.P7
+W0L     @SPRINTF.P8
+W0 -W3  @SI64TOF64.P9
+W0 -W2  @MULFF48.P10
+W0 -W3  @ADDFF64.P11
+W0 -W1  @SFTOI.P12
+W0 -W2  @ADDFF48.P13
+W0      @delay_ms1.P14
+W0 -W1  @MUL3232.P15
+W0 -W1  @DIVFF.P16
+W0      @PRINTFD16_1422.P17
+W0 -W3  @PRINTF_F64_1422.P18
+W0 -W1  @DIV3232A.P19
+W0      @PRINTF_X_1422.P20
+W0 -W2  @FLT48.P21
+W0 -W3  @FLT64.P22
+W0      @delay_us1.P23
+W0 -W2  @F48TOSI64.P24
+W0 -W3  @F64TOI64.P25
+W0 -W3  @I64TOF48.P26
+W0 -W2  @F48TO64.P27
+W0 -W1  @MULFF.P28
+W0 -W2  @DIVFF48.P29
+W0 -W1  @ADDFF.P30
+W0 -W3  @I64TOF64.P31
+W0 -W1  @FLT.P32
+W0      @SITOF.P33
+W0 -W3  @SI64TOF48.P34
+W0 -W1  @FTOSD.P35
+W1      @SCRATCH
+W1      @WRITE_PACKED_MEMORY.P1
+W1      @READ_PACKED_MEMORY.P2
+W1      @PRINTF_X_1422.P3
+W2      @READ_PACKED_MEMORY.P1
+W2 -W3  @DIV3232B.P2
+W2 -W3  @MULFF.P3
+W2      @READ_ROM_MEMORY.P4
+W2 -W3  @DIVFF.P5
+W2      @WRITE_PACKED_MEMORY.P6
+W2 -W3  @MUL3232.P7
+W2 -W3  @FLT.P8
+W2 -W3  @DIV3232A.P9
+W2 -W3  @ADDFF.P10
+W3 -W5  @MULFF48.P1
+W3      @READ_ROM_MEMORY.P2
+W3 -W5  @DIVFF48.P3
+W3 -W5  @ADDFF48.P4
+W3 -W5  @FLT48.P5
+W3      @WRITE_PACKED_MEMORY.P6
+W3      @READ_PACKED_MEMORY.P7
+W4      @PRINTFD16_1422.P1
+W4 -W7  @ADDFF64.P2
+W4 -W7  @DIV6464B.P3
+W4 -W7  @MULFF64.P4
+W4 -W7  @DIVFF64.P5
+W4 -W7  @FLT64.P6
+W9 -W10 @PRINTF_F64_1422.P1
+800-801 rs232_errors
+802-829 pas_64
+82A-851 qas_64
+852-881 pat_64
+882-8B1 qat_64
+8B2     data
+8B3.0   stage_RL1
+8B3.1   stage_RL2
+8B3.2   stage_SYS
+8B4-8B5 strtok.save
+8B6-8BF Buffer_Volts
+8C0-8C9 Buffer_Amps
+8CA-8D3 Buffer_Watts
+8D4-8DD Buffer_VAr
+8DE-8E7 Buffer_KWH
+8E8-8F1 Buffer_KVARH
+8F2-8F9 Tx_buffer
+8FA-9F9 DATS
+9FA-9FE DATC
+9FF     sign
+A00-A01 relayAlarm1
+A02-A03 relayAlarm2
+A04-A05 relayOff1
+A06-A07 relayOff2
+A08-A15 _server
+A16-A1A _port
+A1B     count_bt1
+A1C-A20 _ID
+A21     count_bt2
+A22-A26 VOLT
+A27     count_bt3
+A28-A2C AMPE
+A2D     count_bt4
+A2E-A35 POWER
+A36-A3D ENERGY_H
+A3E-A45 ENERGY_L
+A46-A48 STR_DAYS
+A49     MyCSQ
+A4A-A4C STR_MONTHS
+A4D     count1
+A4E-A50 STR_YEARS
+A51     count2
+A52-A54 STR_HOURS
+A55     count3
+A56-A58 STR_MINUTES
+A59     count4
+A5A-A5C STR_SECONDS
+A5D     count5
+A5E-A5F Volt_meter
+A60-A61 Current_meter
+A62-A63 Power_meter
+A64-A67 Energy_meter
+A68-A69 string_RL1
+A6A-A6B string_RL2
+A6C-A6D string_SYS
+A6E     count6
+A6F     count7
+A70     count8
+A71     count9
+A72     count10
+A73     count11
+A74     count12
+A75     count13
+A76     count14
+A77     count15
+A78     count16
+A79     TimeSendDataServer
+A7A-A7B TimeOutToServer
+A7C     remem_hours
+A7D     remem_minuts
+A7E     remem_seconds
+A7F     hours
+A80     minute
+A81     seconds
+A82     days
+A83     months
+A84     years
+A85     count
+A86-AB7 Request_buff
+AB8-BB7 _buffer
+BB8-BC3 g_time_sim
+BC4-BC6 OK
+BC7     sendOff1
+BC8-BC9 @sprintf_string
+BCA     sendOff2
+BCB     sendAlarm1
+BCC     sendAlarm2
+BCE     Init_timer23.time
+BCE-BCF Init_TCP_client.ip_address
+BCE     Init_timer45.time
+BD0-BD1 Init_TCP_client.port
+BD2-BD3 Init_TCP_client.initTime
+BD4-BD5 Init_TCP_client.breakTime
+BD6-BE9 Init_TCP_client.@STRPARAM
+BEA-BFB Init_TCP_client.@STRPARAM
+C0A-C0B AT_CCLK.num1
+C0A     DS1307_Write.addr
+C0A-C0B AT_CTZUCHECK.num1
+C0A-C0B AT_CIPSTATUS.num1
+C0A-C0B AT_CIPOPEN.ip_address
+C0A-C0B AT_CFUN1.num1
+C0A-C0B AT_NETOPEN.num1
+C0A-C0B AT_CTZU1.num1
+C0A-C0B AT_IPREX.num1
+C0B     DS1307_Write.dat
+C0C-C0D AT_CIPOPEN.port
+C0C-C0D AT_CIPSTATUS.num2
+C0C-C0D AT_CFUN1.num2
+C0C-C0D AT_NETOPEN.num2
+C0C-C0D AT_IPREX.num2
+C0E     int_bcd.dat
+C0E-C0F AT_CIPOPEN.num1
+C0E-C0F AT_CFUN1.num3
+C0E-C0F AT_IPREX.num3
+C0E-C37 AT_CIPSTATUS.state
+C0E-C0F AT_NETOPEN.num3
+C0E     I2C_write_rom.dat
+C0F     I2C_write_rom.num1
+C10-C1A AT_NETOPEN.state
+C10-C1C AT_IPREX.state
+C10-C17 AT_CFUN1.CFUN
+C10-C11 AT_CIPOPEN.num2
+C12-C13 AT_CIPOPEN.num3
+C14-C28 AT_CIPOPEN.AT_CIPOPEN
+C2A-C36 AT_CIPOPEN.CONNECT_OK
+C38-C45 AT_CIPSTATUS.@STRPARAM
+C46-C47 Send_uart_str.str
+C46-C55 AT_CIPSTATUS.@STRPARAM
+C48     Send_uart_str.num1
+C74-C75 Clear_array.array
+C74-C75 send_data_test.data
+C74     send_byte_uart.data
+C74-C75 Receive_AT_respond.buffer
+C76     send_data_test.lengt
+C76-C79 Receive_AT_respond.time_out
+C76-C77 Clear_array.length
+C77     send_data_test.num
+C78-C79 Clear_array.num1
+C7E     @PUTCHAR_3_.P1
+C80-C81 Receive_uart.buffer
+C82-C85 Receive_uart.time_out
+C86-C87 Receive_uart.num1
+C88-C89 Receive_uart.num2
+C8A-C8D Receive_uart.time_count
+C8E     Receive_uart._buf
+C8F     Receive_uart.flag_request
+C96-C99 Pic_run_timer.data
+F80-FFF Stack
+
+ROM Allocation:
+000100  @const1420.call
+000114  @const1442.call
+00012E  @const1455.call
+000148  @const1457.call
+000164  @const1464.call
+00017A  @const1490.call
+00019A  @const1492.call
+0001B8  @const1494.call
+0001E4  @const1495.call
+000200  @const1496.call
+000216  @const1497.call
+000234  @const1498.call
+00024E  @const1698.call
+00026C  @const1702.call
+00028E  init_DS1307
+00029C  @delay_ms1
+0002AC  Init_timer45
+0002CC  Init_timer23
+0002EC  @SPRINTF
+0002FA  @PUTCHAR_3_
+00031E  send_data_test
+00034E  system_int
+0003EA  Clear_array
+000406  send_byte_uart
+000412  @GETCH_BIU_2
+000420  @I64TOF64
+000484  @MULFF64
+000594  @F64TOI64
+0005EA  Pic_run_timer
+000624  Receive_uart
+0006C8  Receive_AT_respond
+0006DA  AT_IPREX
+00088E  AT_NETOPEN
+000A28  AT_IPADDR
+000AAC  AT_CTZUCHECK
+000BFA  AT_CTZU1
+000CC2  AT_CFUN
+000D30  AT_CFUN1
+000E24  AT_CCLK
+001018  int_bcd
+001042  I2C_time_start
+001064  I2C_write_rom
+00109E  I2C_time_stop
+0010B8  DS1307_Write
+0010E4  Send_uart_str
+001118  AT_CIPOPEN
+00123C  AT_CIPSTATUS
+0013B6  Init_TCP_client
+00162E  @cinit1
+00162E  MAIN
+0016A6  @cinit2
+0136  HANDLER_REQUEST
+
+Project Directory:
+    D:\Code\Code\Congtodientu_4g_change_baud_module_sim\
+
+Project Files:
+    main.c                                                  [16-Nov-24 15:29  CRC=2F7BDF64]
+    System.c                                                [15-Nov-24 13:33  CRC=8636DE11]
+    main.h                                                  [16-Nov-24 19:56  CRC=CF829624]
+    C:\Program Files (x86)\PICC\Devices\30F4013.h           [12-Nov-13 14:36  CRC=4CF96081]
+    C:\Program Files (x86)\PICC\Drivers\math.h              [28-Sep-12 11:35  CRC=546412C9]
+    val.c                                                   [15-Nov-24 13:33  CRC=00000000]
+    C:\Program Files (x86)\PICC\Drivers\stdio.h             [31-Jul-07 13:24  CRC=4E4534F4]
+    C:\Program Files (x86)\PICC\Drivers\string.h            [14-Jul-11 10:13  CRC=23EDEC8F]
+    C:\Program Files (x86)\PICC\Drivers\stddef.h            [16-Jul-10 09:27  CRC=897CEC6C]
+    C:\Program Files (x86)\PICC\Drivers\ctype.h             [03-Jan-08 13:55  CRC=2D1F019F]
+    MyComm.c                                                [15-Nov-24 13:33  CRC=1BC78722]
+    MyComm.h                                                [18-Nov-24 11:04  CRC=C3BE1BEB]
+    Check_CRC.c                                             [15-Nov-24 13:33  CRC=4CB88235]
+    Check_CRC.h                                             [15-Nov-24 13:33  CRC=27796FE7]
+    sim_800_gprs.c                                          [08-Feb-25 10:02  CRC=D0B5E5A1]
+    sim_800_gprs.h                                          [15-Nov-24 13:33  CRC=6CD37E56]
+    driver_sim800\driver_sim800.c                           [16-Nov-24 15:44  CRC=6BDC99E4]
+    driver_sim800\driver_sim800.h                           [16-Nov-24 15:03  CRC=F150930F]
+    driver_sim800\raw_function.c                            [15-Nov-24 13:33  CRC=078A0725]
+    driver_sim800\raw_function.h                            [15-Nov-24 13:33  CRC=521978EF]
+    dsPIC.c                                                 [15-Nov-24 13:33  CRC=2639C53F]
+    dsPIC.h                                                 [15-Nov-24 13:33  CRC=629D4694]
+    I2CROM.h                                                [15-Nov-24 13:33  CRC=78C1C5B6]
+    I2CROM.c                                                [15-Nov-24 13:33  CRC=B3467E11]
+    C:\Program Files (x86)\PICC\Drivers\String.h            [14-Jul-11 10:13  CRC=23EDEC8F]
+
+Source signature=942EA550
+
+Units:
+    main (main)
+
+Compiler Settings:
+    Processor:      DSPIC30F4013
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: SIGNED: 8,16,32
+    Float,Double:   32,64
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX8:       main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

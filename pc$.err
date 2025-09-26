@@ -1,0 +1,5 @@
+>>> Warning 202 "main.c" Line 3(6,9): Variable never used:   MII
+>>> Warning 202 "main.c" Line 4(16,26): Variable never used:   time_count
+      Memory usage:   ROM=1%      RAM=11% - 11%
+      0 Errors,  2 Warnings.
+Build Successful.

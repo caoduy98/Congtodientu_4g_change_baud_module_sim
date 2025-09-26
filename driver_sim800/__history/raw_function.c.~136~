@@ -1,0 +1,121 @@
+/*
+   Driver for SIM800L
+   File:      driver_sim800.c
+   Author:    Pham Duc Long
+   BirthdaY:    18/9/1995
+   Day:      13/8/2018
+   Company:   TPA - Tan Phat Automation
+   This API can use for many kind of microprocessor, depend on your hardware library definition.
+*/
+
+
+#include "driver_sim800/raw_function.h"
+
+//char* _addr_of_respond[10];                                    // Địa chỉ các gói tin phản hồi
+//unsigned char _number_of_respond;                              // Số gói tin phản hồi
+//char* _add_server_respond[10];                                 // Địa chỉ các gói tin nhận từ Server
+//unsigned char _number_server_respond;                           // Số gói tin nhận từ Server
+
+// Send string to UART port (without CR LF) =========================== //
+void Send_uart_str(char *str)                            // Send string without CR LF
+{                                                      // Buffer max: 256 byte
+   unsigned char num1 = 0;                                    // The counter of string's length [256]
+   while(str[num1] != 0)                                    // If string is not end, send character to UART
+   {                                                   // 
+      Send_uart(str[num1]);                                    // Send one byte to UART post
+      num1++;                                             // Increase the counter
+   }                                                   // 
+}                                                      // 
+
+// Send string to UART port (with CR LF) ============================== //
+void Send_uart_strln(char* str)                            // Send string with CR LF
+{                                                      // Buffer max: 256 byte
+   unsigned char num1 = 0;                                    // The counter of string's length [256]
+   while(str[num1] != 0)                                       // If string is not end, send character to UART
+   {                                                   // 
+      Send_uart(str[num1]);                                    // Send one byte to UART post
+      num1++;                                             // Increase the counter
+   }                                                   // 
+   Send_uart(0x0D);                                       // Send <CR> (\r) character
+   Send_uart(0x0A);                                       // Send <LF> (\n) character
+}
+
+// Read raw data from UART port ======================================= //
+bool Receive_uart(char* buffer, unsigned int32 time_out)               // Read data from UART port with max: 256 character
+{                                              
+   unsigned int16 num1 = 0;   // The counter for byte
+   unsigned int32 time_count = 0;
+   Clear_array(buffer, 255); // Clear old data in the buffer before read data 
+   //time_count = Pic_run_timer();
+   while (time_count < time_out)
+   {
+      time_count = Pic_run_timer();
+      if((kbhit(COM_B) == 1)&&(num1 < 256))
+      {
+         buffer[num1] = getchar(COM_B);
+         num1 ++;        
+      }  
+   }
+   num1 = 0;set_timer23(0);
+   return false; 
+}  
+
+#if    ( (defined Arduino) == 1)
+   void Init_timer(unsigned char time)
+   {
+      // Start run Timer t in Microprocessor
+   }   
+#endif
+
+// ============================================================================ //
+// Clear all data in the array ======================================== //
+void Clear_array(char* array, unsigned int16 length)                  // Clear array
+{      
+   unsigned char num1;                                                //
+   for(num1 = 0; num1 < length; num1++)                     // Make a loop to clear all element
+   {                                                   // 
+      *(array + num1) = 0x00;                                 // Set byte = 0x00
+   }                                                   
+}   
+
+void Receive_AT_respond(char* buffer, unsigned int32 time_out)
+{
+   Receive_uart(buffer, time_out);
+}
+
+void Read_server_respond(char* buffer, unsigned int32 time_out)
+{
+   Receive_uart(buffer, time_out);
+ /*  while(num1 < 251)
+   {
+      if ( ( (buffer[num1] == '{') && \
+          (buffer[num1+1] == 'C') && \
+          (buffer[num1+2] == 'M') && \
+          (buffer[num1+3] == 'D') && \
+          (buffer[num1+4] == '=') ) == true)
+      {
+         num1 = num1 + 5;
+         // Finding the end point
+         for(num2 = num1; num2<256; num2++)
+         {
+            if (buffer[num2] == '}') 
+            {
+               // This is the end point
+               buffer[num2] = 0x00;
+               _number_server_respond ++;
+               _add_server_respond[_number_server_respond - 1] = buffer + num1;
+               num1 = num2 + 1;
+               break;
+            }
+            // Serial.write(buffer[j]);
+         }
+      }
+      else 
+         num1++;
+   }
+   // Serial.println();
+   // Serial.print("Tổng số gói tin nhận được là: ");
+   // Serial.println(_number_server_respond);
+   */
+}
+

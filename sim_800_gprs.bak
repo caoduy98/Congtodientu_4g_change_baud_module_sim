@@ -1,0 +1,65 @@
+/*
+   Application GPRS for SIM800L
+   File:      sim_800_gprs.cpp
+   Author:    Pham Duc Long
+   BirthdaY:    18/9/1995
+   Day:      13/8/2018
+   Company:   TPA - Tan Phat Automation
+   Dev, who code in this file won't care about the microprocessor is using in core
+   This API can use for many kind of microprocessor, depend on your hardware library definition.
+*/
+
+#include "sim_800_gprs.h"
+
+bool Init_TCP_client( char* ip_address,  char* port)
+{
+   AT_CIPSHUT();
+   AT();
+   ATE0();
+   AT_CPIN();
+   AT_CREG();
+   AT_CGATT();
+   AT_CSTT_CMNET();
+   AT_CIICR();
+   AT_CIPSTATUS();
+   AT_CIFSR();
+   AT_CIPSTATUS();
+   AT_CIPSTART(ip_address, port);
+   if(AT_CIPSTATUS() == true)
+   {
+      // Connect to server successful
+      return true;
+   }
+   else
+   {
+      // Connect to server fail, please reset your module
+      return false;
+   }
+}
+
+bool Send_data( char* str)
+{
+   if(AT_CIPSTATUS() == false)
+   {
+      return false;   // Server is not connect
+   }
+   if (AT_CIPSEND() == true)
+   {
+      Send_uart_str(str);
+      fs(0x1A)
+      return true;
+   }
+   else
+   {
+      return false;
+   }
+}
+
+bool Check_Connect(void)
+{
+   return AT_CIPSTATUS();
+}
+
+//char OK = "OK";
+
+

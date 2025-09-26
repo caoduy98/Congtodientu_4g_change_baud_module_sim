@@ -1,0 +1,179 @@
+/*
+   Driver for SIM800L
+   File:      driver_sim800.cpp
+   Author:    Pham Duc Long
+   BirthdaY:    18/9/1995
+   Day:      13/8/2018
+   Company:   TPA - Tan Phat Automation
+   Version 1.0:Language C/C++
+   This API can use for many kind of microprocessor, do not depend on your hardware library definition.
+*/
+
+#include "string.h"                     // Library for string function
+#include "driver_sim800.h"               // Library of SIM800 
+
+//char _buffer[256];
+char OK = "OK";
+char SHUT_OK = "SHUT OK";
+char CPIN = "+CPIN: READY";
+char CREG = "+CREG: 0,1";
+char CGATT = "+CGATT: 1";
+char AT_CSTT_CMNET_ = "AT+CSTT=\"CMNET\"";
+char CONNECT_OK = "CONNECT OK";
+//========================================================================= //
+unsigned char AT(void)                                          // AT                   Check connection SIM      
+{
+   int num1;
+   A T fs(0x0D) fs(0x0A)                                          // Send command to SIM800
+   Receive_AT_respond(_buffer, 100000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if (strcmp( _addr_of_respond[num1], &OK) == 0)                     // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;
+}
+
+//========================================================================= //
+bool ATE0(void)                                                // ATE0                Turn off echo mode
+{
+   int num1;
+   A T E fs('0') fs(0x0D) fs(0x0A)                                 // Send command to SIM800
+   Receive_AT_respond(_buffer, 100000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if (strcmp(_addr_of_respond[num1], &OK) == 0)                     // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;
+}
+
+//========================================================================= //
+bool AT_CPIN(void)                                             // AT_CPIN?                Whether some password is required or not
+{   
+   int num1;
+   A T fs('+') C P I N fs('?') fs(0x0D) fs(0x0A)                        // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if ( (strcmp(_addr_of_respond[num1 - 1], &CPIN)    == 0) \
+      &&     (strcmp(_addr_of_respond[num1]   , &OK)          == 0) )      // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;
+}
+
+//========================================================================= //
+bool AT_CREG(void)                                             // AT+CREG?             Check the registration of the ME
+{
+   int num1;
+   A T fs('+') C R E G fs('?') fs(0x0D) fs(0x0A)                        // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if ( (strcmp(_addr_of_respond[num1 - 1], &CREG)    == 0) \
+      &&     (strcmp(_addr_of_respond[num1]   , &OK)          == 0) )      // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;   
+}
+
+//========================================================================= //
+bool AT_CGATT(void)                                             // AT+CGATT?             Check GPRS service's status
+{
+   int num1;
+   A T fs('+') C G A T T fs('?') fs(0x0D) fs(0x0A)                        // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if ( (strcmp(_addr_of_respond[num1 - 1], &CGATT)    == 0) \
+      &&     (strcmp(_addr_of_respond[num1]   , &OK)       == 0) )         // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;   
+}
+
+//========================================================================= //
+bool AT_CGATT_1(void)                                          // AT+CGATT=1                Turn on your GPRS connection
+{
+   A T fs('+') C G A T T fs('=') fs('1') fs(0x0D) fs(0x0A)                  // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   return 0;
+}
+
+//========================================================================= //
+bool AT_CIPMUX_0(void)                                          // AT+CIPMUX=0                Config single IP
+{
+   A T fs('+') C I P M U X fs('=') fs('0') fs(0x0D) fs(0x0A)               // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   return 0;
+}
+
+//========================================================================= //
+bool AT_CSTT_CMNET(void)                                       // AT+CSTT=\"internet\"         Set APN for network
+{
+   int num1;
+   Send_uart_str(&AT_CSTT_CMNET_);   fs(0x0D) fs(0x0A)                           // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if (strcmp(_addr_of_respond[num1], &OK) == 0)                     // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;
+}
+
+//========================================================================= //
+bool AT_CIICR(void)                                             // AT+CIICR                Bring up wireless connection
+{
+   int num1;
+   A T fs('+') C I I C R fs(0x0D) fs(0x0A)                           // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   for( num1 = 0 ; num1 < _number_of_respond; num1 ++)
+   {
+      if (strcmp(_addr_of_respond[num1], &OK) == 0)                     // If respond is "OK", should be use strcmpi
+      {
+         // Serial.println("Phản hồi thành công");
+         return true;                                       // Connection good, just send next command
+      }
+   }
+   return false;
+}
+
+//========================================================================= //
+bool AT_CIFSR(void)                                             // AT+CIFSR                Get local IP address
+{
+   A T fs('+') C I F S R fs(0x0D) fs(0x0A)                           // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+   // Now we have IP of SIM800 in buffer
+   return 0;
+}
+
+//========================================================================= //
+bool AT_CISPRT(void)                                          // AT+CIPSPRT=0               Hide character '>' when send AT+CIPSEND
+{
+   A T fs('+') C I S P R T fs(0x0D) fs(0x0A)                           // Send command to SIM800
+   Receive_AT_respond(_buffer, 1000000);                           // Read AT respond from SIM800 and save in buffer
+
+}
+
+
+

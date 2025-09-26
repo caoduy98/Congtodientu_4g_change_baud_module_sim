@@ -1,0 +1,11 @@
+#include <System.c>
+
+void main(void)
+{  
+   system_int(); 
+   while(true)
+   {
+   //send_byte_uart(1);
+     // putchar(RX_ok,COM_C);delay_ms(500);
+   }
+}

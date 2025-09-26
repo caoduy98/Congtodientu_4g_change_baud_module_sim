@@ -1,0 +1,19 @@
+#include <main.h>
+#include <val.c>
+//#include <MyComm.c>
+#include "sim_800_gprs.c"
+
+Void system_int (void)
+{
+   set_tris_B(0x0000);
+   set_tris_C(0x0000);
+   set_tris_D(0x0200);
+   set_tris_F(0x0015);
+   output_D(0x0200);
+   output_F(0x0015);
+   setup_timer2(TMR_INTERNAL |TMR_DIV_BY_256 ,39062);
+   enable_interrupts(INT_TIMER2);
+   //enable_interrupts(INT_RDA);
+   enable_interrupts(INT_TBE);
+   enable_interrupts(INTR_GLOBAL);
+}

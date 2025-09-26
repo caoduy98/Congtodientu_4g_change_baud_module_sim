@@ -1,0 +1,49 @@
+
+#include <MyComm.h>
+
+#int_RDA
+void  RDA_isr(void) 
+{
+   for(k = 0;k < 9;k ++)
+   {
+      Rx_buffer[k] = getchar(COM_A);
+      RX_ok ++;
+   }
+   setup_timer2(TMR_INTERNAL |TMR_DIV_BY_256 ,7812);
+   enable_interrupts(INT_TIMER2);
+}
+#int_TIMER2
+void  TIMER2_isr(void) 
+{
+   send_data_modbus_F04(0x01,0x00,Volts_L,0x02);
+}
+#int_TBE
+void  TBE_isr(void) 
+{
+   TX_ok ++;
+   if(TX_ok >= 8){output_low(RS485_DTE);TX_ok = 0;}
+}
+/*----------------------------------------------------------------------------*/
+void send_data_modbus_F04(int8 slave, int8 First_regis, int8 Second_regis,int8 leght)
+{
+   unsigned int16 crc_send;
+   unsigned int8 i;
+   Tx_buffer[0] = slave;
+   Tx_buffer[1] = 0x04;
+   Tx_buffer[2] = First_regis;
+   Tx_buffer[3] = Second_regis;
+   Tx_buffer[4] = 0x00;
+   Tx_buffer[5] = leght;
+   crc_send = check_crc_data(Tx_Buffer,6);
+   Tx_buffer[6] = (unsigned int8)((crc_send >> 8)&0x00ff);
+   Tx_buffer[7] = (unsigned int8)(crc_send&0x00ff); 
+   for(i = 0; i < 8; i++)
+   {
+      output_high(RS485_DTE);
+      putchar(Tx_Buffer[i],COM_A);
+   }
+}
+/*----------------------------------------------------------------------------*/
+
+
+
